@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – AEEH</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    
+    
+    <style>
+        .servicios-lista {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .servicio-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .servicio-item:hover {
+            background-color: #f9f9f9;
+            border-color: var(--gold);
+        }
+
+        .servicio-item.seleccionado {
+            background-color: rgba(184, 148, 65, 0.1);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-aeeh">
+    <div class="header-inner">
+      <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+      <h1 class="titulo-header">
+        PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA
+      </h1>
+<!-- Botón hamburguesa con tooltip -->
+<div class="tooltip-wrapper">
+    <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="headerMenu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <span class="tooltip-text">Normateca</span>
+</div>
+
+<nav id="headerMenu" class="header-menu" aria-hidden="true">
+    <a href="#" class="menu-item">Actas Constitutivas</a>
+    <a href="#" class="menu-item">Disposiciones</a>
+    <a href="#" class="menu-item">Lineamientos</a>
+    <a href="#" class="menu-item">Organigrama</a>
+</nav>
+</div>
+  </header>
+
+
+    <main class="servicios-lista">
+        <h2>Linea base del servicio</h2>
+        <p>Tienes <span id="total-servicios">0</span> servicios contratados:</p>
+
+        <div id="lista-servicios">
+            <!-- Los servicios se cargarán aquí dinámicamente -->
+        </div>
+
+        <div class="actions">
+            <button type="button" class="ghost" onclick="history.back()">Volver</button>
+            <button type="button" id="continuar-btn" disabled>Continuar con este servicio</button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const servicios = JSON.parse(sessionStorage.getItem("todos_los_servicios") || "[]");
+            const listaServicios = document.getElementById("lista-servicios");
+            const totalServiciosSpan = document.getElementById("total-servicios");
+            const continuarBtn = document.getElementById("continuar-btn");
+
+            let servicioSeleccionadoIndex = null;
+
+            totalServiciosSpan.textContent = servicios.length;
+
+            // Mostrar lista de servicios
+            servicios.forEach((servicio, index) => {
+                const div = document.createElement("div");
+                div.className = "servicio-item";
+                div.innerHTML = `
+                    <strong>${servicio.nombre}</strong><br>
+                    Número: ${servicio.numero} | RPU: ${servicio.rpu}<br>
+                    Tarifa: ${servicio.tarifa} | Generación limpia: ${servicio.generacionLimpia === 'si' ? 'Sí' : 'No'}
+                `;
+
+                div.addEventListener("click", () => {
+                    // Remover selección anterior
+                    document.querySelectorAll(".servicio-item").forEach(item => {
+                        item.classList.remove("seleccionado");
+                    });
+                    // Seleccionar actual
+                    div.classList.add("seleccionado");
+                    servicioSeleccionadoIndex = index;
+                    continuarBtn.disabled = false;
+                });
+
+                listaServicios.appendChild(div);
+            });
+
+            // Configurar botón de continuar
+            continuarBtn.addEventListener("click", () => {
+                if (servicioSeleccionadoIndex !== null) {
+                    const servicio = servicios[servicioSeleccionadoIndex];
+
+                    // Determinar archivo de línea base
+                    const archivoLineaBase = determinarArchivoLineaBase(servicio);
+
+                    // Guardar índice del servicio actual
+                    sessionStorage.setItem("servicio_actual_index", servicioSeleccionadoIndex.toString());
+
+                    // Redirigir a línea base correspondiente
+                    window.location.href = archivoLineaBase;
+                }
+            });
+
+            // Función para determinar archivo (la misma que en page2_2.html)
+            function determinarArchivoLineaBase(servicio) {
+                const tieneGeneracionLimpia = servicio.generacionLimpia === "si";
+                const mapeoArchivos = {
+                    'PDBT': { 'si': 'pdbt_si.html', 'no': 'pdbt_no.html' },
+                    'GDMTH': { 'si': 'gdmth_si.html', 'no': 'gdmth_no.html' },
+                    'GDMTO': { 'si': 'gdmto_si.html', 'no': 'gdmto_no.html' },
+                    'GDBT': { 'si': 'gdbt_si.html', 'no': 'gdbt_no.html' },
+                    '01': { 'si': '01_si.html', 'no': '01_no.html' }
+                };
+
+                return mapeoArchivos[servicio.tarifa]?.[tieneGeneracionLimpia ? 'si' : 'no'] || 'pdbt_no.html';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

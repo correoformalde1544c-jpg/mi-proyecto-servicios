@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios Contratados – AEEH</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #f0f0f0;
+    }
+
+    .mini-form-wrapper {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .mini-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .mini-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 720px) {
+      .mini-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid transparent;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 65, 0.25);
+    }
+
+    /* === Estilos para la tabla de servicios === */
+    .servicios-section {
+      grid-column: 1 / -1;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .table-header {
+      font-weight: 800;
+      margin: 20px 0 10px 0;
+      color: #333;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 5px;
+    }
+
+    .servicios-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .servicios-table th {
+      background: var(--gold);
+      color: #fff;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid #d4b85c;
+    }
+
+    .servicios-table td {
+      padding: 10px 8px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+    }
+
+    .servicios-table input,
+    .servicios-table select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font: inherit;
+      text-align: center;
+    }
+
+    .servicios-table input:focus,
+    .servicios-table select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(184, 148, 65, 0.2);
+      outline: none;
+    }
+
+    /* === Botones de acción (consistentes con page2_1) === */
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .actions .ghost {
+      background: #fff;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .actions button[type="submit"] {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions button[type="submit"]:hover {
+      background: var(--gold-dark);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER IDÉNTICO AL RESO DEL PROYECTO -->
+  <header class="header-aeeh">
+    <div class="header-inner">
+      <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+      <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+      <div class="tooltip-wrapper">
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+          aria-controls="headerMenu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <span class="tooltip-text">Normateca</span>
+      </div>
+      <nav id="headerMenu" class="header-menu" aria-hidden="true">
+        <a href="#" class="menu-item">Actas Constitutivas</a>
+        <a href="#" class="menu-item">Disposiciones</a>
+        <a href="#" class="menu-item">Lineamientos</a>
+        <a href="#" class="menu-item">Organigrama</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mini-form-wrapper">
+    <h2 style="margin-bottom: 14px">Servicios de Energía Eléctrica</h2>
+
+    <form id="form-page2-2" class="mini-form-grid" autocomplete="off">
+      <!-- Pregunta principal -->
+      <div class="field full">
+        <label for="numServicios">
+          Número de servicios contratados en el inmueble
+        </label>
+        <input id="numServicios" name="numServicios" type="number" min="1" max="20" placeholder="Ej. 3" required />
+      </div>
+
+      <!-- Sección de tabla que se mostrará dinámicamente -->
+      <div id="serviciosSection" class="servicios-section">
+        <div class="table-header">Información de los servicios contratados</div>
+
+        <div style="overflow-x: auto;">
+          <table class="servicios-table" id="tablaServicios">
+            <thead>
+              <tr>
+                <th style="width: 25%">NOMBRE DEL SERVICIO</th>
+                <th style="width: 15%">NÚMERO DE SERVICIO</th>
+                <th style="width: 15%">CAPTURA EL RPU</th>
+                <th style="width: 20%">TIPO DE TARIFA</th>
+                <th style="width: 25%">¿La dependencia cuenta con un sistema de generación de energía limpia?</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyServicios">
+              <!-- Las filas se generarán dinámicamente aquí -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="actions full">
+        <button type="button" class="ghost" onclick="history.back()">Volver</button>
+        <button type="submit" id="guardarBtn" style="display: none;">Guardar y continuar </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("form-page2-2");
+      const numServiciosInput = document.getElementById("numServicios");
+      const serviciosSection = document.getElementById("serviciosSection");
+      const tbodyServicios = document.getElementById("tbodyServicios");
+      const guardarBtn = document.getElementById("guardarBtn");
+
+      // Opciones de tarifa - TODAS EXISTEN
+      const opcionesTarifa = [
+        { value: "", text: "Seleccione..." },
+        { value: "PDBT", text: "PDBT" },
+        { value: "GDMTH", text: "GDMTH" },
+        { value: "GDMTO", text: "GDMTO" },
+        { value: "GDBT", text: "GDBT" },
+        { value: "01", text: "01" }
+      ];
+
+      // Opciones para generación de energía limpia
+      const opcionesGeneracion = [
+        { value: "", text: "Seleccione..." },
+        { value: "si", text: "Sí" },
+        { value: "no", text: "No" }
+      ];
+
+      // Función para determinar el archivo de línea base - NOMBRES EXACTOS
+      function determinarArchivoLineaBase(servicio) {
+        const tieneGeneracionLimpia = servicio.generacionLimpia === "si";
+        const mapeoArchivos = {
+          'PDBT': { 'si': 'pdbt_si.html', 'no': 'pdbt_no.html' },
+          'GDMTH': { 'si': 'gdmth_si.html', 'no': 'gdmth_no.html' },
+          'GDMTO': { 'si': 'gdmto_si.html', 'no': 'gdmto_no.html' },
+          'GDBT': { 'si': 'gdbt_si.html', 'no': 'gdbt_no.html' },
+          '01': { 'si': '01_si.html', 'no': '01_no.html' }
+        };
+
+        return mapeoArchivos[servicio.tarifa]?.[tieneGeneracionLimpia ? 'si' : 'no'];
+      }
+
+      // Función para generar las filas de la tabla
+      function generarTablaServicios(cantidad) {
+        tbodyServicios.innerHTML = "";
+
+        for (let i = 1; i <= cantidad; i++) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>
+              <input 
+                type="text" 
+                name="nombreServicio_${i}" 
+                placeholder="Ej. Edificio Principal"
+                required
+              />
+            </td>
+            <td>
+              <input 
+                type="text" 
+                name="numeroServicio_${i}" 
+                placeholder="Ej. 123456789"
+                required
+              />
+            </td>
+            <td>
+              <input 
+                type="text" 
+                name="rpu_${i}" 
+                placeholder="Ej. HGO1234567890"
+                required
+              />
+            </td>
+            <td>
+              <select name="tarifa_${i}" required>
+                ${opcionesTarifa.map(opt =>
+            `<option value="${opt.value}">${opt.text}</option>`
+          ).join('')}
+              </select>
+            </td>
+            <td>
+              <select name="generacionLimpia_${i}" required>
+                ${opcionesGeneracion.map(opt =>
+            `<option value="${opt.value}">${opt.text}</option>`
+          ).join('')}
+              </select>
+            </td>
+          `;
+          tbodyServicios.appendChild(tr);
+        }
+
+        serviciosSection.style.display = "block";
+        guardarBtn.style.display = "inline-block";
+      }
+
+      // Función para redirigir a los archivos de línea base
+      // 
+      function redirigirALineasBase(servicios) {
+        // Guardar todos los servicios en sessionStorage
+        sessionStorage.setItem("todos_los_servicios", JSON.stringify(servicios));
+        sessionStorage.setItem("servicio_actual_index", "0");
+
+        // Redirigir a página de selección
+        window.location.href = "seleccion-servicios.html";
+      }
+
+      // Event listener para cambiar el número de servicios
+      numServiciosInput.addEventListener("input", () => {
+        const cantidad = parseInt(numServiciosInput.value) || 0;
+
+        if (cantidad > 0 && cantidad <= 20) {
+          generarTablaServicios(cantidad);
+        } else {
+          serviciosSection.style.display = "none";
+          guardarBtn.style.display = "none";
+          tbodyServicios.innerHTML = "";
+        }
+      });
+
+      // Restaurar datos previos si existen
+      try {
+        const prevData = JSON.parse(sessionStorage.getItem("page2_2_servicios") || "{}");
+
+        if (prevData.numServicios) {
+          numServiciosInput.value = prevData.numServicios;
+          const event = new Event('input');
+          numServiciosInput.dispatchEvent(event);
+
+          setTimeout(() => {
+            if (prevData.servicios && Array.isArray(prevData.servicios)) {
+              prevData.servicios.forEach((servicio, index) => {
+                const i = index + 1;
+                if (document.querySelector(`[name="nombreServicio_${i}"]`)) {
+                  document.querySelector(`[name="nombreServicio_${i}"]`).value = servicio.nombre || "";
+                  document.querySelector(`[name="numeroServicio_${i}"]`).value = servicio.numero || "";
+                  document.querySelector(`[name="rpu_${i}"]`).value = servicio.rpu || "";
+                  document.querySelector(`[name="tarifa_${i}"]`).value = servicio.tarifa || "";
+                  document.querySelector(`[name="generacionLimpia_${i}"]`).value = servicio.generacionLimpia || "";
+                }
+              });
+            }
+          }, 100);
+        }
+      } catch (error) {
+        console.error("Error al restaurar datos:", error);
+      }
+
+      // Manejar el envío del formulario
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const numServicios = parseInt(numServiciosInput.value) || 0;
+        const servicios = [];
+
+        // Validar y recolectar datos
+        let todosLlenos = true;
+        for (let i = 1; i <= numServicios; i++) {
+          const nombre = document.querySelector(`[name="nombreServicio_${i}"]`).value.trim();
+          const numero = document.querySelector(`[name="numeroServicio_${i}"]`).value.trim();
+          const rpu = document.querySelector(`[name="rpu_${i}"]`).value.trim();
+          const tarifa = document.querySelector(`[name="tarifa_${i}"]`).value;
+          const generacionLimpia = document.querySelector(`[name="generacionLimpia_${i}"]`).value;
+
+          if (!nombre || !numero || !rpu || !tarifa || !generacionLimpia) {
+            todosLlenos = false;
+            break;
+          }
+
+          servicios.push({ nombre, numero, rpu, tarifa, generacionLimpia });
+        }
+
+        if (!todosLlenos) {
+          alert("Por favor completa toda la información de los servicios contratados.");
+          return;
+        }
+
+        // Guardar datos en sessionStorage
+        const data = { numServicios, servicios };
+        try {
+          sessionStorage.setItem("page2_2_servicios", JSON.stringify(data));
+        } catch (err) {
+          console.error("Error al guardar en sessionStorage:", err);
+          alert("Error al guardar los datos. Por favor intenta nuevamente.");
+          return;
+        }
+
+        // Redirigir directamente a los archivos de línea base
+        redirigirALineasBase(servicios);
+      });
+    });
+  </script>
+</body>
+
+</html>

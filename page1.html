@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programas – AEEH</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* Contenedor central para el texto (ahora solo abarca el título y subtítulo) */
+        .content-container {
+            max-width: 940px;
+            width: 100%;
+            margin: 40px auto 16px;
+            /* Se redujo el margen inferior para acercar las cards */
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius, 16px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            font-family: "Montserrat", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Título de la página */
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #4b4b4b;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 4px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            margin: 0;
+        }
+
+        /* Grid para los botones-card, ahora fuera del contenedor principal */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 940px;
+            /* Mantiene un ancho máximo para la consistencia */
+            margin: 0 auto;
+            padding: 20px;
+            /* Más espacio a los lados */
+        }
+
+        /* Estilos base del flip-card */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            border-radius: var(--radius, 12px);
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Lado frontal de la card */
+        .card-front {
+            background-color: #fdfdfd;
+        }
+
+        .card-front .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #555;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .card-front .card-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #eef2f5;
+            margin-bottom: 8px;
+        }
+
+        /* Iconos PNG - 66% más grandes */
+        .program-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        /* Lado trasero de la card */
+        .card-back {
+            background-color: #A02142;
+            color: #fff;
+            transform: rotateY(180deg);
+            padding: 20px;
+        }
+
+        .card-back .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-back .card-description {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        /* Estilos para cards deshabilitadas */
+        .flip-card-disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+
+        .flip-card-disabled:hover .flip-card-inner {
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-aeeh">
+        <div class="header-inner">
+            <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+            <h1 class="titulo-header">
+                PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA
+            </h1>
+            
+        </div>
+    </header>
+
+    <main>
+        <div class="content-container">
+            <h2 class="page-title">PROGRAMAS</h2>
+            <p class="page-subtitle">
+                Elige un programa para iniciar una nueva línea base de consumo.
+            </p>
+        </div>
+
+        <div class="programs-grid">
+            <!-- Edificaciones Públicas -->
+            <a href="page2.html" class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <span class="card-icon">
+                            <img src="img/cuadrado.png" alt="Ícono de Edificación" class="program-icon" />
+                        </span>
+                        <h3 class="card-title">Programa de Eficiencia Energética en Edificios Públicos Estatales de Hidalgo</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4 class="card-title">Edificaciones Públicas</h4>
+                        <p class="card-description">
+                            Monitoreo y análisis de consumo de energía eléctrica en edificios gubernamentales de
+                            Hidalgo.
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Sistemas de Bombeo -->
+            <div class="flip-card flip-card-disabled">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <span class="card-icon">
+                            <img src="img/bomba.png" alt="Ícono de Bombeo" class="program-icon" />
+                        </span>
+                        <h3 class="card-title">Programa de Eficiencia Energética para Sistemas de Bombeo</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4 class="card-title">Sistemas de Bombeo</h4>
+                        <p class="card-description">
+                            Análisis de eficiencia para sistemas de agua potable, riego y tratamiento. (Próximamente)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector Residencial -->
+            <div class="flip-card flip-card-disabled">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <span class="card-icon">
+                            <img src="img/hogar.png" alt="Ícono de Vivienda" class="program-icon" />
+                        </span>
+                        <h3 class="card-title">Programa de Eficiencia Energética en el Sector Residencial</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4 class="card-title">Sector Residencial</h4>
+                        <p class="card-description">
+                            Iniciativas para fomentar el uso de energía eficiente en hogares y comunidades.
+                            (Próximamente)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector Comercial -->
+            <div class="flip-card flip-card-disabled">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <span class="card-icon">
+                            <img src="img/tienda.png" alt="Ícono de Comercio" class="program-icon" />
+                        </span>
+                        <h3 class="card-title">Programa de Eficiencia Energética en el Sector Comercial</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4 class="card-title">Sector Comercial</h4>
+                        <p class="card-description">
+                            Estrategias para optimizar el consumo eléctrico en negocios y establecimientos.
+                            (Próximamente)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sector Industrial -->
+            <div class="flip-card flip-card-disabled">
+                <div class="flip-card-inner">
+                    <div class="card-front">
+                        <span class="card-icon">
+                            <img src="img/fabrica.png" alt="Ícono de Industria" class="program-icon" />
+                        </span>
+                        <h3 class="card-title">Programa de Eficiencia Energética en el Sector Industrial</h3>
+                    </div>
+                    <div class="card-back">
+                        <h4 class="card-title">Sector Industrial</h4>
+                        <p class="card-description">
+                            Asesoría y herramientas para la reducción del consumo energético en fábricas y plantas.
+                            (Próximamente)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+<script src="footer.js"></script> <!--  Footer dinámico -->
+</body>
+
+</html>

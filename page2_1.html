@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datos Operativos – AEEH</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #f0f0f0;
+    }
+
+    .mini-form-wrapper {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .mini-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .mini-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 720px) {
+      .mini-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid transparent;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 65, 0.25);
+    }
+
+    .photo-card {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      background: #fff;
+      padding: 14px;
+      margin-top: 8px;
+    }
+
+    .photo-title {
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      color: #333;
+    }
+
+    .dz-hint {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--gold);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .dropzone:hover {
+      background: #fff8e8;
+    }
+
+    .dropzone.dragover {
+      background: #fff3d6;
+      border-color: var(--gold-dark);
+    }
+
+    .caps {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .cap {
+      background: var(--gold-light);
+      color: #7a5b1a;
+      border: 1px solid #eadfca;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .photo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .photo-badge {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .thumb {
+      width: 88px;
+      height: 88px;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background: #fafafa;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb .rm-btn {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      background: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .actions .ghost {
+      background: #fff;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+
+    .actions button[type="submit"] {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions button[type="submit"]:hover {
+      background: var(--gold-dark);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header-aeeh">
+    <div class="header-inner">
+      <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+      <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+      <div class="tooltip-wrapper">
+        <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+          aria-controls="headerMenu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <span class="tooltip-text">Normateca</span>
+      </div>
+      <nav id="headerMenu" class="header-menu" aria-hidden="true">
+        <a href="#" class="menu-item">Actas Constitutivas</a>
+        <a href="#" class="menu-item">Disposiciones</a>
+        <a href="#" class="menu-item">Lineamientos</a>
+        <a href="#" class="menu-item">Organigrama</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mini-form-wrapper">
+    <h2 style="margin-bottom: 14px">Datos Operativos</h2>
+
+    <form id="form-page2-1" class="mini-form-grid" autocomplete="off">
+      <div class="field">
+        <label for="numOcupantes">Número de ocupantes (empleados)</label>
+        <input id="numOcupantes" name="numOcupantes" type="number" min="0" step="1" placeholder="Ej. 120" />
+      </div>
+      <div class="field">
+        <label for="numAreas">Número de áreas</label>
+        <input id="numAreas" name="numAreas" type="number" min="0" step="1" placeholder="Ej. 15" />
+      </div>
+
+      <div class="field full">
+        <label for="horario">Horas de operación</label>
+        <input id="horario" name="horario" type="text" placeholder="Ej. Lunes a viernes de 8:00 a 18:00" />
+      </div>
+
+      <div class="field">
+        <label for="periodoFacturacion">Periodo de facturación</label>
+        <select id="periodoFacturacion" name="periodoFacturacion">
+          <option value="">Selecciona una opción</option>
+          <option value="mensual">Mensual</option>
+          <option value="bimestral">Bimestral</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="periodoFacturacionAnual">Periodo de facturación anual (año anterior al presente año)</label>
+        <input id="periodoFacturacionAnual" name="periodoFacturacionAnual" type="text"
+          placeholder="Ej. Julio 2025 - Julio 2024" />
+      </div>
+
+      <div class="field full">
+        <h3 style="margin: 16px 0 6px 0">Fotografías del inmueble (2 de fachada y 2 de azotea)</h3>
+        <div id="fotosContainer"></div>
+      </div>
+
+      <div class="actions full">
+        <button type="button" class="ghost" onclick="history.back()">Volver</button>
+        <button type="submit">Guardar y continuar</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("form-page2-1");
+      if (!form) return;
+
+      const $ = (id) => document.getElementById(id);
+      const get = (id) => (($(id)?.value ?? "").trim());
+      const toIntOrEmpty = (v) => {
+        if (v === "" || v == null) return "";
+        const n = parseInt(String(v).replace(/[^\d\-]/g, ""), 10);
+        return Number.isFinite(n) ? n : "";
+      };
+
+      /* ========== Fotos (2 fachada + 2 azotea) ========== */
+      const fotosContainer = $("fotosContainer");
+      let photosByGroup = [
+        [],
+        []
+      ];
+      const MAX_PHOTOS_PER_GROUP = 2;
+      const MAX_IMG_SIZE = 12 * 1024 * 1024;
+      const ALLOWED_IMG = ["image/jpeg", "image/png"];
+
+      function renderFotos(restoreMeta = [
+        [],
+        []
+      ]) {
+        fotosContainer.innerHTML = "";
+        const grupos = [{
+          idx: 0,
+          titulo: "Fachada (máx. 2)",
+          hint: "Sube 2 fotografías de la fachada (JPG/PNG)."
+        }, {
+          idx: 1,
+          titulo: "Azotea (máx. 2)",
+          hint: "Sube 2 fotografías de la azotea (JPG/PNG)."
+        }];
+        grupos.forEach(g => {
+          const card = document.createElement("section");
+          card.className = "photo-card";
+          card.innerHTML = `
+              <div class="photo-head">
+                <div class="photo-title">${g.titulo}</div>
+                <div class="caps"><span class="cap" id="phCnt_${g.idx}">0 archivos</span></div>
+              </div>
+              <div class="dropzone" role="button" tabindex="0" id="phdz_${g.idx}">
+                <span style="font-weight:700">Arrastra aquí o haz clic para seleccionar</span>
+                <input id="phInput_${g.idx}" type="file" hidden multiple accept="image/jpeg,image/png"/>
+              </div>
+              <div class="dz-hint">${g.hint}</div>
+              <div class="thumbs" id="thumbs_${g.idx}"></div>`;
+          fotosContainer.appendChild(card);
+
+          const dz = card.querySelector(`#phdz_${g.idx}`),
+            inputEl = card.querySelector(`#phInput_${g.idx}`),
+            cntEl = card.querySelector(`#phCnt_${g.idx}`),
+            thumbs = card.querySelector(`#thumbs_${g.idx}`);
+
+          const openPicker = () => inputEl.click();
+          dz.addEventListener("click", openPicker);
+          dz.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openPicker();
+            }
+          });
+          ["dragenter", "dragover"].forEach(evt => dz.addEventListener(evt, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.add("dragover");
+          }));
+          ["dragleave", "dragend", "drop"].forEach(evt => dz.addEventListener(evt, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.remove("dragover");
+          }));
+          dz.addEventListener("drop", e => {
+            const items = e.dataTransfer?.files;
+            if (items?.length) addPhotos(items, g.idx, cntEl, thumbs);
+          });
+          inputEl.addEventListener("change", e => {
+            if (e.target.files?.length) addPhotos(e.target.files, g.idx, cntEl, thumbs);
+            inputEl.value = "";
+          });
+
+          if (restoreMeta[g.idx] && Array.isArray(restoreMeta[g.idx]) && restoreMeta[g.idx].length) renderThumbsFromMeta(restoreMeta[g.idx], cntEl, thumbs);
+          else renderThumbs(g.idx, cntEl, thumbs);
+        });
+      }
+
+      function addPhotos(fileList, groupIdx, cntEl, thumbsEl) {
+        const pool = photosByGroup[groupIdx] || [];
+        const reasons = [];
+        for (const f of fileList) {
+          if (pool.length >= MAX_PHOTOS_PER_GROUP) {
+            reasons.push("Límite de 2 fotos alcanzado.");
+            break;
+          }
+          if (!ALLOWED_IMG.includes(f.type)) {
+            reasons.push(`Formato no permitido: ${f.name}`);
+            continue;
+          }
+          if (f.size > MAX_IMG_SIZE) {
+            reasons.push(`Excede 12MB: ${f.name}`);
+            continue;
+          }
+          const dupe = pool.some(x => x.name === f.name && x.size === f.size && x.type === x.type && x.lastModified === f.lastModified);
+          if (dupe) {
+            reasons.push(`Duplicado: ${f.name}`);
+            continue;
+          }
+          pool.push(f);
+        }
+        if (reasons.length) alert("Algunos archivos fueron rechazados:\n- " + [...new Set(reasons)].join("\n- "));
+        photosByGroup[groupIdx] = pool;
+        renderThumbs(groupIdx, cntEl, thumbsEl);
+      }
+
+      function renderThumbs(groupIdx, cntEl, thumbsEl) {
+        const pool = photosByGroup[groupIdx] || [];
+        cntEl.textContent = `${pool.length} archivo${pool.length === 1 ? "" : "s"}`;
+        thumbsEl.innerHTML = "";
+        pool.forEach((f, idx) => {
+          const url = URL.createObjectURL(f);
+          const wrap = document.createElement("div");
+          wrap.className = "thumb";
+          wrap.innerHTML = `<img src="${url}" alt="foto"/><button type="button" class="rm-btn" title="Quitar">×</button>`;
+          thumbsEl.appendChild(wrap);
+          wrap.querySelector(".rm-btn").addEventListener("click", () => {
+            pool.splice(idx, 1);
+            photosByGroup[groupIdx] = pool;
+            URL.revokeObjectURL(url);
+            renderThumbs(groupIdx, cntEl, thumbsEl);
+          });
+        });
+      }
+
+      function renderThumbsFromMeta(metaArr, cntEl, thumbsEl) {
+        cntEl.textContent = `${metaArr.length} archivo${metaArr.length === 1 ? "" : "s"}`;
+        thumbsEl.innerHTML = metaArr.map(() => `<div class="thumb"><div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:.8rem;color:#666">Restaurado</div></div>`).join("");
+      }
+
+      /* ========== Restaurar estado previo ========== */
+      try {
+        const prev = JSON.parse(sessionStorage.getItem("page2_1_operativos") || "{}");
+        if (prev && typeof prev === "object") {
+          $("numOcupantes").value = prev.numOcupantes ?? "";
+          $("numAreas").value = prev.numAreas ?? "";
+          $("horario").value = prev.horario ?? "";
+          $("periodoFacturacion").value = prev.periodoFacturacion ?? "";
+          $("periodoFacturacionAnual").value = prev.periodoFacturacionAnual ?? "";
+
+          renderFotos(prev.fotosMeta || [
+            [],
+            []
+          ]);
+        } else {
+          renderFotos([
+            [],
+            []
+          ]);
+        }
+      } catch (_) {
+        renderFotos([
+          [],
+          []
+        ]);
+      }
+
+      /* ========== Guardar y continuar ========== */
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fotosMeta = (photosByGroup || []).map(arr => (arr || []).map(f => ({
+          name: f.name,
+          size: f.size,
+          type: f.type,
+          lastModified: f.lastModified
+        })));
+
+        const data = {
+          numOcupantes: toIntOrEmpty(get("numOcupantes")),
+          numAreas: toIntOrEmpty(get("numAreas")),
+          horario: get("horario"),
+          periodoFacturacion: get("periodoFacturacion"),
+          periodoFacturacionAnual: get("periodoFacturacionAnual"),
+          fotosMeta
+        };
+
+        try {
+          sessionStorage.setItem("page2_1_operativos", JSON.stringify(data));
+        } catch (err) {
+          console.error("No se pudo guardar en sessionStorage:", err);
+        }
+
+        window.location.href = "page2_2.html";
+      });
+    });
+  </script>
+</body>
+
+</html>

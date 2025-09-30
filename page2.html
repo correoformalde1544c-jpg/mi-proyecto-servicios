@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datos de Contacto – AEEH</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === Mini formulario (page2) === */
+    .mini-form-wrapper {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .mini-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 20px;
+    }
+
+    .mini-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 720px) {
+      .mini-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-form-grid .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mini-form-grid label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .mini-form-grid input,
+    .mini-form-grid select,
+    .mini-form-grid textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gray);
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+    }
+
+    .mini-form-grid input:focus,
+    .mini-form-grid select:focus,
+    .mini-form-grid textarea:focus {
+      outline: 2px solid transparent;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 148, 65, 0.25);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .actions .ghost {
+      background: #fff;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+
+    .actions button[type="submit"] {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions button[type="submit"]:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Estilos para la sección de niveles de edificios */
+    .niveles-section {
+      grid-column: 1 / -1;
+      margin-top: 10px;
+      padding: 16px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .niveles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .niveles-title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header-aeeh">
+    <div class="header-inner">
+      <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+      <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+    </div>
+  </header>
+
+  <main class="mini-form-wrapper">
+    <h2 style="margin-bottom: 14px">Datos Generales</h2>
+
+    <form id="form-page2" class="mini-form-grid">
+      <div class="field">
+        <label for="depNombre">Nombre de la Dependencia / Institución</label>
+        <input id="depNombre" name="depNombre" type="text" placeholder="Ej. Secretaría de Finanzas" />
+      </div>
+
+      <div class="field">
+        <label for="depDireccion">Dirección de la Dependencia / Institución</label>
+        <input id="depDireccion" name="depDireccion" type="text" placeholder="Calle, número, colonia, ciudad" />
+      </div>
+
+      <div class="field">
+        <label for="numEdificios">Número de edificios que conforman el complejo</label>
+        <input id="numEdificios" name="numEdificios" type="number" min="1" step="1" placeholder="Ej. 3" />
+      </div>
+
+      <div class="field">
+        <label for="antiguedad">Antigüedad del inmueble (años)</label>
+        <input id="antiguedad" name="antiguedad" type="number" min="0" step="1" placeholder="Ej. 25" />
+      </div>
+
+      <div class="field">
+        <label for="funOpNombre">Nombre del Funcionario Operador</label>
+        <input id="funOpNombre" name="funOpNombre" type="text" placeholder="Nombre completo" />
+      </div>
+
+      <div class="field">
+        <label for="funOpCorreo">Correo electrónico</label>
+        <input id="funOpCorreo" name="funOpCorreo" type="email" placeholder="operador@ejemplo.com" />
+      </div>
+
+      <div class="field">
+        <label for="funEnlaceNombre">Nombre del Funcionario Enlace</label>
+        <input id="funEnlaceNombre" name="funEnlaceNombre" type="text" placeholder="Nombre completo" />
+      </div>
+
+      <div class="field">
+        <label for="funEnlaceCorreo">Correo electrónico</label>
+        <input id="funEnlaceCorreo" name="funEnlaceCorreo" type="email" placeholder="enlace@ejemplo.com" />
+      </div>
+
+      <div class="field">
+        <label for="latitud">Latitud</label>
+        <input id="latitud" name="latitud" type="text" placeholder="Ej. 20.123456" />
+      </div>
+
+      <div class="field">
+        <label for="longitud">Longitud</label>
+        <input id="longitud" name="longitud" type="text" placeholder="Ej. -98.765432" />
+      </div>
+
+      <!-- Sección para niveles de edificios - ahora aparece como una sección agrupada -->
+      <div id="nivelesSection" class="niveles-section" style="display: none;">
+        <div class="niveles-title">Niveles por edificio</div>
+        <div id="nivelesContainer" class="niveles-grid"></div>
+      </div>
+
+      <div class="actions full">
+        <button type="button" class="ghost" onclick="history.back()">Volver</button>
+        <button type="submit">Guardar y continuar</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("form-page2");
+      if (!form) return;
+
+      // === helpers ===
+      const $ = (id) => document.getElementById(id);
+      const get = (id) => $(id)?.value?.trim() ?? "";
+      const asNumber = (v) => {
+        if (v === "" || v == null) return "";
+        const n = Number(String(v).replace(/[^\d.\-]/g, ""));
+        return Number.isFinite(n) ? n : "";
+      };
+      const isEmail = (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+      // === dinámica de "niveles por edificio" ===
+      const inputEdificios = $("numEdificios");
+      const nivelesSection = $("nivelesSection");
+      const nivelesContainer = $("nivelesContainer");
+
+      function renderNiveles(cuantos, valores = []) {
+        nivelesContainer.innerHTML = "";
+
+        if (!cuantos || isNaN(cuantos) || cuantos < 1) {
+          nivelesSection.style.display = "none";
+          return;
+        }
+
+        nivelesSection.style.display = "block";
+
+        // Ajustar el grid según la cantidad de edificios
+        if (cuantos <= 3) {
+          nivelesContainer.style.gridTemplateColumns = "repeat(auto-fill, minmax(250px, 1fr))";
+        } else if (cuantos <= 6) {
+          nivelesContainer.style.gridTemplateColumns = "repeat(auto-fill, minmax(200px, 1fr))";
+        } else {
+          nivelesContainer.style.gridTemplateColumns = "repeat(auto-fill, minmax(180px, 1fr))";
+        }
+
+        for (let i = 1; i <= cuantos; i++) {
+          const div = document.createElement("div");
+          div.className = "field";
+          div.innerHTML = `
+              <label for="numNiveles_${i}">Número de niveles (pisos) del edificio ${i}</label>
+              <input id="numNiveles_${i}" name="numNiveles_${i}" type="number" min="1" step="1" placeholder="Ej. 5" value="${valores[i - 1] ?? ""}" />
+            `;
+          nivelesContainer.appendChild(div);
+        }
+      }
+
+      inputEdificios?.addEventListener("input", () => {
+        const n = parseInt(inputEdificios.value, 10);
+        renderNiveles(n);
+      });
+
+      // Restaurar si existía info previa
+      try {
+        const prev = JSON.parse(sessionStorage.getItem("page2_datos_generales") || "{}");
+        if (prev && typeof prev === "object") {
+          $("depNombre").value = prev.depNombre || "";
+          $("depDireccion").value = prev.depDireccion || "";
+          $("antiguedad").value = prev.antiguedad ?? "";
+          $("funOpNombre").value = prev.funOpNombre || "";
+          $("funOpCorreo").value = prev.funOpCorreo || "";
+          $("funEnlaceNombre").value = prev.funEnlaceNombre || "";
+          $("funEnlaceCorreo").value = prev.funEnlaceCorreo || "";
+          $("latitud").value = prev.latitud ?? "";
+          $("longitud").value = prev.longitud ?? "";
+
+          if (prev.numEdificios) {
+            inputEdificios.value = prev.numEdificios;
+            renderNiveles(prev.numEdificios, prev.nivelesPorEdificio || []);
+          }
+        }
+      } catch (_) { }
+
+      // === submit ===
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const numEdificios = asNumber(get("numEdificios"));
+        const nivelesPorEdificio = [];
+        if (numEdificios && Number.isFinite(numEdificios) && numEdificios > 0) {
+          for (let i = 1; i <= numEdificios; i++) {
+            const v = asNumber(get(`numNiveles_${i}`));
+            if (v === "" || !Number.isFinite(v) || v < 1) {
+              alert(`Indica un número válido de niveles para el edificio ${i}.`);
+              $(`numNiveles_${i}`)?.focus();
+              return;
+            }
+            nivelesPorEdificio.push(v);
+          }
+        }
+
+        // Validaciones clave
+        const opCorreo = get("funOpCorreo").toLowerCase();
+        const enCorreo = get("funEnlaceCorreo").toLowerCase();
+        if (!isEmail(opCorreo)) { alert("Correo del Funcionario Operador no es válido."); $("funOpCorreo")?.focus(); return; }
+        if (!isEmail(enCorreo)) { alert("Correo del Funcionario Enlace no es válido."); $("funEnlaceCorreo")?.focus(); return; }
+
+        const lat = asNumber(get("latitud"));
+        const lon = asNumber(get("longitud"));
+        if (lat !== "" && (lat < -90 || lat > 90)) { alert("La latitud debe estar entre -90 y 90."); $("latitud")?.focus(); return; }
+        if (lon !== "" && (lon < -180 || lon > 180)) { alert("La longitud debe estar entre -180 y 180."); $("longitud")?.focus(); return; }
+
+        // Datos finales
+        const data = {
+          depNombre: get("depNombre"),
+          depDireccion: get("depDireccion"),
+          antiguedad: asNumber(get("antiguedad")),
+          funOpNombre: get("funOpNombre"),
+          funOpCorreo: opCorreo,
+          funEnlaceNombre: get("funEnlaceNombre"),
+          funEnlaceCorreo: enCorreo,
+          latitud: lat,
+          longitud: lon,
+          numEdificios: numEdificios || "",
+          nivelesPorEdificio,
+        };
+
+        try {
+          sessionStorage.setItem("page2_datos_generales", JSON.stringify(data));
+        } catch (err) {
+          console.error("No se pudo guardar en sessionStorage:", err);
+        }
+        window.location.href = "page2_1.html";
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

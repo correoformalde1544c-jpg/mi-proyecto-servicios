@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Línea Base – PDBT (sin generación) | AEEH</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        .container-base {
+            max-width: 1100px;
+            margin: 24px auto 48px;
+            padding: 16px;
+            background: rgba(255, 255, 255, .95);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08)
+        }
+
+        .header-card {
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .header-card .hd {
+            background: #f7f7f7;
+            font-weight: 800;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .header-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem
+        }
+
+        .header-card th,
+        .header-card td {
+            border: 1px solid #e7e7e7;
+            padding: 8px 10px;
+            text-align: left
+        }
+
+        .grid-base {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 18px
+        }
+
+        @media(max-width:980px) {
+            .grid-base {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tbl-wrap {
+            overflow-x: auto
+        }
+
+        table.lb {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .9rem;
+            /* REDUCCIÓN DE FUENTE PARA MEJOR AJUSTE */
+        }
+
+        .lb th,
+        .lb td {
+            border: 1px solid #e7e7e7;
+            padding: 8px 10px;
+        }
+
+        /* ALINEACIÓN MEJORADA PARA SIMETRÍA */
+        .lb th {
+            text-align: center;
+            background: #f7f7f7;
+            font-weight: 700
+        }
+
+        .lb td {
+            text-align: right;
+        }
+
+        .lb tbody td:first-child {
+            text-align: left;
+        }
+
+        .lb thead th:first-child,
+        .lb tfoot td:first-child {
+            text-align: left;
+        }
+
+        .lb tfoot td {
+            font-weight: 800;
+            background: #faf8f2
+        }
+
+        .lb input[type=number] {
+            width: 100%;
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font: inherit;
+            text-align: right
+        }
+
+        .panel-charts {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .card h3 {
+            margin: 0 0 8px 0;
+            text-align: center;
+            font-weight: 800
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 360px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px
+        }
+
+        .ghost {
+            background: #fff;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .titulo-base {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-aeeh">
+        <div class="header-inner">
+            <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+            <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+
+            <div class="tooltip-wrapper">
+                <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="headerMenu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+            <nav id="headerMenu" class="header-menu" aria-hidden="true">
+                <a href="#" class="menu-item">Actas Constitutivas</a>
+                <a href="#" class="menu-item">Disposiciones</a>
+                <a href="#" class="menu-item">Lineamientos</a>
+                <a href="#" class="menu-item">Organigrama</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-base">
+        <h2 class="titulo-base">
+            <!--tabla sin SISTEMA DE GENERACION DE ENERGIA -->
+            Línea base – Tarifa PDBT
+        </h2>
+
+        <section class="header-card" aria-label="Datos del servicio">
+            <div class="hd">TARIFA <strong style="color:#c42c2c">PDBT</strong> </div>
+            <table>
+                <tbody>
+                    <tr>
+                        <th style="width:25%">Servicio</th>
+                        <td></td>
+                        <th style="width:25%">No. servicio</th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th>Tarifa contratada</th>
+                        <td>PDBT</td>
+                        <th>RPU</th>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="grid-base">
+            <div class="tbl-wrap">
+                <table class="lb" id="tablaPDBT">
+                    <thead>
+                        <tr>
+                            <th style="width:36%">Periodo de facturación</th>
+                            <th style="width:22%">Consumo (kWh)</th>
+                            <th style="width:42%">Facturación ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Promedio</td>
+                            <td id="promKwh">0</td>
+                            <td id="promFact">$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Suma</td>
+                            <td id="sumKwh">0</td>
+                            <td id="sumFact">$0.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <section class="panel-charts">
+                <div class="card">
+                    <h3>Consumo mensual (kWh)</h3>
+                    <div class="chart-box"><canvas id="barConsumo"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3>Consumo / Facturación</h3>
+                    <div class="chart-box"><canvas id="lineMix"></canvas></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="actions">
+            <button class="ghost" onclick="location.href='page3.html'">Volver</button>
+            <button onclick="location.href='pdbt_si.html'">Continuar</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Datos que inician en cero para que el usuario pueda llenar la tabla
+        const datos = [
+            { mes: "Enero", kwh: null, fact: null },
+            { mes: "Febrero", kwh: null, fact: null },
+            { mes: "Marzo", kwh: null, fact: null },
+            { mes: "Abril", kwh: null, fact: null },
+            { mes: "Mayo", kwh: null, fact: null },
+            { mes: "Junio", kwh: null, fact: null },
+            { mes: "Julio", kwh: null, fact: null },
+            { mes: "Agosto", kwh: null, fact: null },
+            { mes: "Septiembre", kwh: null, fact: null },
+            { mes: "Octubre", kwh: null, fact: null },
+            { mes: "Noviembre", kwh: null, fact: null },
+            { mes: "Diciembre", kwh: null, fact: null },
+        ];
+
+        const tbody = document.querySelector("#tablaPDBT tbody");
+
+        function filaHTML(item, idx) {
+            const kwhValue = item.kwh !== null ? item.kwh : '';
+            const factValue = item.fact !== null ? item.fact : '';
+            return `
+                <tr>
+                    <td>${item.mes}</td>
+                    <td><input type="number" step="0.00000001" min="0" value="${kwhValue}" data-idx="${idx}" data-field="kwh"/></td>
+                    <td><input type="number" step="0.00000001" min="0" value="${factValue}" data-idx="${idx}" data-field="fact"/></td>
+                </tr>`;
+        }
+        function renderTable() {
+            tbody.innerHTML = datos.map(filaHTML).join("");
+            bindInputs(); recalcAndUpdate();
+        }
+
+        function bindInputs() {
+            tbody.querySelectorAll("input").forEach(inp => {
+                inp.addEventListener("input", (e) => {
+                    const idx = +e.target.dataset.idx;
+                    const f = e.target.dataset.field;
+                    // Usa parseFloat y maneja los valores vacíos o no numéricos
+                    let v = parseFloat(e.target.value);
+                    if (Number.isNaN(v) || v < 0) v = 0;
+                    datos[idx][f] = v;
+                    recalcAndUpdate();
+                });
+            });
+        }
+
+        const sumK = document.getElementById("sumKwh");
+        const sumF = document.getElementById("sumFact");
+        const promK = document.getElementById("promKwh");
+        const promF = document.getElementById("promFact");
+        const money = (n) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+
+        function recalcAndUpdate() {
+            const n = datos.length || 1;
+            const sK = datos.reduce((a, b) => a + (b.kwh || 0), 0);
+            const sF = datos.reduce((a, b) => a + (b.fact || 0), 0);
+            sumK.textContent = sK.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
+            sumF.textContent = money(sF);
+            promK.textContent = (sK / n).toFixed(2);
+            promF.textContent = money(sF / n);
+
+            // charts
+            barChart.data.labels = datos.map(d => d.mes);
+            barChart.data.datasets[0].data = datos.map(d => d.kwh);
+            barChart.update();
+
+            lineChart.data.labels = datos.map(d => d.mes);
+            lineChart.data.datasets[0].data = datos.map(d => d.kwh);
+            lineChart.data.datasets[1].data = datos.map(d => d.fact);
+            lineChart.update();
+        }
+
+        // Charts
+        const ctxBar = document.getElementById("barConsumo").getContext("2d");
+        const ctxLine = document.getElementById("lineMix").getContext("2d");
+
+        const barChart = new Chart(ctxBar, {
+            type: "bar",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [{
+                    label: "CONSUMO (kWh)",
+                    data: datos.map(d => d.kwh),
+                    backgroundColor: "rgba(192,124,255,0.4)",
+                    borderColor: "#c07cff",
+                    borderWidth: 1,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        const lineChart = new Chart(ctxLine, {
+            type: "line",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [
+                    {
+                        label: "CONSUMO (kWh)",
+                        data: datos.map(d => d.kwh),
+                        borderColor: "#c07cff",
+                        backgroundColor: "transparent",
+                        borderWidth: 3, tension: .25, pointRadius: 4, pointHoverRadius: 6
+                    },
+                    {
+                        label: "FACTURACIÓN ($)",
+                        data: datos.map(d => d.fact),
+                        borderColor: "#2a2a2a",
+                        backgroundColor: "transparent",
+                        borderWidth: 3, tension: .25, pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        renderTable();
+
+        // Hamburguesa básica (si no la gestiona tu script global)
+        (function () {
+            const btn = document.getElementById("hamburgerBtn");
+            const menu = document.getElementById("headerMenu");
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    const open = menu.classList.toggle("open");
+                    btn.setAttribute("aria-expanded", open ? "true" : "false");
+                    menu.setAttribute("aria-hidden", open ? "false" : "true");
+                });
+            }
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

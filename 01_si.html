@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Línea Base – Tarifa 01 (con generación) | AEEH</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        .container-base {
+            max-width: 1100px;
+            margin: 24px auto 48px;
+            padding: 16px;
+            background: rgba(255, 255, 255, .95);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08)
+        }
+
+        .header-card {
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .header-card .hd {
+            background: #f7f7f7;
+            font-weight: 800;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .header-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem
+        }
+
+        .header-card th,
+        .header-card td {
+            border: 1px solid #e7e7e7;
+            padding: 8px 10px;
+            text-align: left
+        }
+
+        .grid-base {
+            display: grid;
+            grid-template-columns: 440px 1fr;
+            gap: 18px
+        }
+
+        @media(max-width:980px) {
+            .grid-base {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tbl-wrap {
+            overflow-x: auto
+        }
+
+        table.lb {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem
+        }
+
+        .lb th,
+        .lb td {
+            border: 1px solid #e7e7e7;
+            padding: 8px 10px;
+            text-align: left
+        }
+
+        .lb thead th {
+            background: #f7f7f7;
+            font-weight: 700
+        }
+
+        .lb tfoot td {
+            font-weight: 800;
+            background: #faf8f2
+        }
+
+        .lb input[type=number] {
+            width: 100%;
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font: inherit;
+            text-align: right
+        }
+
+        .panel-charts {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .card h3 {
+            margin: 0 0 8px 0;
+            text-align: center;
+            font-weight: 800
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 360px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px
+        }
+
+        .ghost {
+            background: #fff;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .titulo-base {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800
+        }
+
+        /* NUEVO ESTILO: Información del servicio actual */
+        .info-servicio-actual {
+            background: #f0f8ff;
+            border: 1px solid #b8d4f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .info-servicio-actual strong {
+            color: var(--gold);
+        }
+
+        .progreso-servicios {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+
+        .contador-servicios {
+            font-weight: 600;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-aeeh">
+        <div class="header-inner">
+            <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+            <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+
+            <div class="tooltip-wrapper">
+                <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="headerMenu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+            <nav id="headerMenu" class="header-menu" aria-hidden="true">
+                <a href="#" class="menu-item">Actas Constitutivas</a>
+                <a href="#" class="menu-item">Disposiciones</a>
+                <a href="#" class="menu-item">Lineamientos</a>
+                <a href="#" class="menu-item">Organigrama</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-base">
+        <!-- NUEVA SECCIÓN: Información del servicio actual -->
+        <div class="progreso-servicios">
+            <div class="contador-servicios" id="contador-servicios">Servicio 1 de 1</div>
+            <button class="ghost" onclick="volverASeleccion()">Cambiar servicio</button>
+        </div>
+
+        <div class="info-servicio-actual" id="info-servicio-actual">
+            <!-- La información se cargará dinámicamente -->
+        </div>
+
+        <h2 class="titulo-base">
+            <!--tabla con SISTEMA DE GENERACION DE ENERGIA -->
+            Línea base – Tarifa 01
+        </h2>
+
+        <section class="header-card" aria-label="Datos del servicio">
+            <div class="hd">TARIFA <strong style="color:#c42c2c">01</strong> </div>
+            <table>
+                <tbody>
+                    <tr>
+                        <th style="width:25%">Servicio</th>
+                        <td id="td-servicio"></td>
+                        <th style="width:25%">No. servicio</th>
+                        <td id="td-numero"></td>
+                    </tr>
+                    <tr>
+                        <th>Tarifa contratada</th>
+                        <td id="td-tarifa">01</td>
+                        <th>RPU</th>
+                        <td id="td-rpu"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="grid-base">
+            <div class="tbl-wrap">
+                <table class="lb" id="tablaPDBT">
+                    <thead>
+                        <tr>
+                            <th style="width:36%">Periodo de facturación</th>
+                            <th style="width:22%">Consumo CFE (kWh)</th>
+                            <th style="width:22%">Generación SFV (kWh)</th>
+                            <th style="width:42%">Facturación ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Promedio</td>
+                            <td id="promCons">0</td>
+                            <td id="promGen">0</td>
+                            <td id="promFact">$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Suma</td>
+                            <td id="sumCons">0</td>
+                            <td id="sumGen">0</td>
+                            <td id="sumFact">$0.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <section class="panel-charts">
+                <div class="card">
+                    <h3>Consumo vs Generación (kWh)</h3>
+                    <div class="chart-box"><canvas id="barVs"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3>Consumo / Generación / Facturación</h3>
+                    <div class="chart-box"><canvas id="lineFull"></canvas></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="actions">
+            <button class="ghost" onclick="volverASeleccion()">Volver a servicios</button>
+            <button onclick="guardarYContinuar()">Guardar y continuar</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ===== NUEVO CÓDIGO: Gestión de múltiples servicios =====
+        document.addEventListener("DOMContentLoaded", () => {
+            // Recuperar todos los servicios y el índice actual
+            const todosServicios = JSON.parse(sessionStorage.getItem("todos_los_servicios") || "[]");
+            const servicioActualIndex = parseInt(sessionStorage.getItem("servicio_actual_index") || "0");
+            const servicioActual = todosServicios[servicioActualIndex];
+
+            // Actualizar contador
+            document.getElementById("contador-servicios").textContent =
+                `Servicio ${servicioActualIndex + 1} de ${todosServicios.length}`;
+
+            if (servicioActual) {
+                // Mostrar información del servicio actual
+                document.getElementById("info-servicio-actual").innerHTML = `
+                    Configurando línea base para: <strong>${servicioActual.nombre}</strong>
+                    (Tarifa ${servicioActual.tarifa}, ${servicioActual.generacionLimpia === 'si' ? 'Con' : 'Sin'} generación limpia)
+                `;
+
+                // Llenar la tabla de datos del servicio
+                document.getElementById("td-servicio").textContent = servicioActual.nombre;
+                document.getElementById("td-numero").textContent = servicioActual.numero;
+                document.getElementById("td-tarifa").textContent = servicioActual.tarifa;
+                document.getElementById("td-rpu").textContent = servicioActual.rpu;
+
+                // Cargar datos guardados específicos para este servicio
+                cargarDatosServicio(servicioActualIndex);
+            }
+
+            // Configurar botones de navegación
+            configurarNavegacion(todosServicios, servicioActualIndex);
+        });
+
+        function cargarDatosServicio(indiceServicio) {
+            // Intentar cargar datos específicos de este servicio
+            const datosGuardados = JSON.parse(sessionStorage.getItem(`linea_base_servicio_${indiceServicio}`) || "null");
+
+            if (datosGuardados) {
+                // Si hay datos guardados, usarlos en lugar de los datos vacíos
+                datos.length = 0; // Limpiar array
+                datos.push(...datosGuardados);
+            }
+            // Si no hay datos guardados, se mantienen los datos vacíos por defecto
+
+            renderTable();
+        }
+
+        function configurarNavegacion(todosServicios, indiceActual) {
+            const btnContinuar = document.querySelector('.actions button:not(.ghost)');
+
+            if (indiceActual < todosServicios.length - 1) {
+                // Hay más servicios por configurar
+                btnContinuar.textContent = `Guardar y continuar con servicio ${indiceActual + 2}`;
+                btnContinuar.onclick = function () { guardarYSiguienteServicio(indiceActual); };
+            } else {
+                // Es el último servicio
+                btnContinuar.textContent = "Guardar y finalizar";
+                btnContinuar.onclick = function () { guardarYFinalizar(); };
+            }
+        }
+
+        function guardarYSiguienteServicio(indiceActual) {
+            // Guardar datos del servicio actual
+            guardarDatosServicio(indiceActual);
+
+            // Avanzar al siguiente servicio
+            sessionStorage.setItem("servicio_actual_index", (indiceActual + 1).toString());
+
+            // Determinar archivo de línea base para el siguiente servicio
+            const todosServicios = JSON.parse(sessionStorage.getItem("todos_los_servicios"));
+            const siguienteServicio = todosServicios[indiceActual + 1];
+            const archivoLineaBase = determinarArchivoLineaBase(siguienteServicio);
+
+            // Redirigir al siguiente servicio
+            window.location.href = archivoLineaBase;
+        }
+
+        function guardarYFinalizar() {
+            const indiceActual = parseInt(sessionStorage.getItem("servicio_actual_index") || "0");
+            guardarDatosServicio(indiceActual);
+
+            // Redirigir a página final o de resumen
+            alert("¡Todos los servicios han sido configurados!");
+            window.location.href = "resumen-final.html"; // o la página que corresponda
+        }
+
+        function guardarDatosServicio(indiceServicio) {
+            // Guardar los datos de la línea base para este servicio específico
+            sessionStorage.setItem(`linea_base_servicio_${indiceServicio}`, JSON.stringify(datos));
+        }
+
+        function determinarArchivoLineaBase(servicio) {
+            const tieneGeneracionLimpia = servicio.generacionLimpia === "si";
+            const mapeoArchivos = {
+                'PDBT': { 'si': 'pdbt_si.html', 'no': 'pdbt_no.html' },
+                'GDMTH': { 'si': 'gdmth_si.html', 'no': 'gdmth_no.html' },
+                'GDMTO': { 'si': 'gdmto_si.html', 'no': 'gdmto_no.html' },
+                'GDBT': { 'si': 'gdbt_si.html', 'no': 'gdbt_no.html' },
+                '01': { 'si': '01_si.html', 'no': '01_no.html' }
+            };
+            return mapeoArchivos[servicio.tarifa]?.[tieneGeneracionLimpia ? 'si' : 'no'] || '01_si.html';
+        }
+
+        function volverASeleccion() {
+            window.location.href = "seleccion-servicios.html";
+        }
+
+        // ===== CÓDIGO ORIGINAL (sin cambios) =====
+        // Datos que inician en null para que el usuario pueda llenar la tabla
+        const datos = [
+            { mes: "Enero", cons: null, gen: null, fact: null },
+            { mes: "Febrero", cons: null, gen: null, fact: null },
+            { mes: "Marzo", cons: null, gen: null, fact: null },
+            { mes: "Abril", cons: null, gen: null, fact: null },
+            { mes: "Mayo", cons: null, gen: null, fact: null },
+            { mes: "Junio", cons: null, gen: null, fact: null },
+            { mes: "Julio", cons: null, gen: null, fact: null },
+            { mes: "Agosto", cons: null, gen: null, fact: null },
+            { mes: "Septiembre", cons: null, gen: null, fact: null },
+            { mes: "Octubre", cons: null, gen: null, fact: null },
+            { mes: "Noviembre", cons: null, gen: null, fact: null },
+            { mes: "Diciembre", cons: null, gen: null, fact: null },
+        ];
+        const tbody = document.querySelector("#tablaPDBT tbody");
+
+        function filaHTML(item, idx) {
+            const consValue = item.cons !== null ? item.cons : '';
+            const genValue = item.gen !== null ? item.gen : '';
+            const factValue = item.fact !== null ? item.fact : '';
+            return `
+                <tr>
+                    <td>${item.mes}</td>
+                    <td><input type="number" step="0.00000001" min="0" value="${consValue}" data-idx="${idx}" data-field="cons"/></td>
+                    <td><input type="number" step="0.00000001" min="0" value="${genValue}" data-idx="${idx}" data-field="gen"/></td>
+                    <td><input type="number" step="0.00000001" min="0" value="${factValue}" data-idx="${idx}" data-field="fact"/></td>
+                </tr>`;
+        }
+        function renderTable() {
+            tbody.innerHTML = datos.map(filaHTML).join("");
+            bindInputs();
+            recalcAndUpdate();
+        }
+        function bindInputs() {
+            tbody.querySelectorAll("input").forEach(inp => {
+                inp.addEventListener("input", (e) => {
+                    const idx = +e.target.dataset.idx;
+                    const f = e.target.dataset.field;
+                    let v = parseFloat(e.target.value);
+                    if (Number.isNaN(v) || v < 0) v = null;
+                    datos[idx][f] = v;
+                    recalcAndUpdate();
+                });
+            });
+        }
+        const sumCons = document.getElementById("sumCons");
+        const sumGen = document.getElementById("sumGen");
+        const sumFact = document.getElementById("sumFact");
+        const promCons = document.getElementById("promCons");
+        const promGen = document.getElementById("promGen");
+        const promFact = document.getElementById("promFact");
+        const money = (n) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+
+        function recalcAndUpdate() {
+            const n = datos.length;
+            const sCons = datos.reduce((a, b) => a + (b.cons || 0), 0);
+            const sGen = datos.reduce((a, b) => a + (b.gen || 0), 0);
+            const sFact = datos.reduce((a, b) => a + (b.fact || 0), 0);
+
+            sumCons.textContent = sCons.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
+            sumGen.textContent = sGen.toFixed(8).replace(/0+$/, '').replace(/\.$/, '');
+            sumFact.textContent = money(sFact);
+
+            promCons.textContent = (sCons / n).toFixed(2);
+            promGen.textContent = (sGen / n).toFixed(2);
+            promFact.textContent = money(sFact / n);
+
+            // Actualizar los datos de las gráficas
+            lineChart.data.datasets[0].data = datos.map(d => d.cons);
+            lineChart.data.datasets[1].data = datos.map(d => d.gen);
+            lineChart.data.datasets[2].data = datos.map(d => d.fact);
+            lineChart.update();
+
+            barChart.data.datasets[0].data = datos.map(d => d.cons);
+            barChart.data.datasets[1].data = datos.map(d => d.gen);
+            barChart.update();
+        }
+
+        const ctxBar = document.getElementById("barVs").getContext("2d");
+        const ctxLine = document.getElementById("lineFull").getContext("2d");
+
+        const lineChart = new Chart(ctxLine, {
+            type: "line",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [
+                    { label: "CONSUMO CFE", data: datos.map(d => d.cons), borderColor: "#c07cff", backgroundColor: "transparent", borderWidth: 3, tension: .25, pointRadius: 3 },
+                    { label: "GENERACIÓN SFV", data: datos.map(d => d.gen), borderColor: "#3b5bff", backgroundColor: "transparent", borderWidth: 3, tension: .25, pointRadius: 3 },
+                    { label: "FACTURACIÓN", data: datos.map(d => d.fact), borderColor: "#00796b", backgroundColor: "transparent", borderWidth: 3, tension: .25, pointRadius: 0 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        const barChart = new Chart(ctxBar, {
+            type: "bar",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [
+                    {
+                        label: "CONSUMO CFE",
+                        data: datos.map(d => d.cons),
+                        backgroundColor: "rgba(192,124,255,.45)",
+                        borderColor: "#c07cff",
+                        borderWidth: 1,
+                    },
+                    {
+                        label: "GENERACIÓN SFV",
+                        data: datos.map(d => d.gen),
+                        backgroundColor: "rgba(51,102,255,.35)",
+                        borderColor: "#3366ff",
+                        borderWidth: 1,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true } },
+            },
+        });
+
+        renderTable();
+
+        const btn = document.getElementById("hamburgerBtn");
+        const menu = document.getElementById("headerMenu");
+        if (btn && menu) {
+            btn.addEventListener("click", () => {
+                const open = menu.classList.toggle("open");
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                menu.setAttribute("aria-hidden", open ? "false" : "true");
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

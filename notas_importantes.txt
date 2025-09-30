@@ -1,0 +1,93 @@
+crea una pagina gdmto_no.html con la siguiente estructura de la tabla, y graficas dinamicas, manteniendo el mismo diseño del proyecto(botones,
+ colores tipografia, orientacion)      que te estoy compartiendo   
+
+ajusta los titulos mas largos para que esten en doble renglon y asi la tabla sea mas compacta y
+ no pierdas el diseño original del proyecto, te comparti un ejemplo
+
+
+-----------------------------------------------------------------------------
+
+quiero que mantengas los mismos colores, diseño de la tabla, y graficas que hemos estado manejando , te comparto otra page.html, 
+para que la tomes como referencia todo el mismo diseño del proyecto debe de respetarse
+
+
+-----------------------------------------------------------------------------
+dependiendo el tipo de tariFa y si cuenta con un sistema fotovoltaico el sistema debe de mostrar la pagina correcta 
+------------------------------------------------------------------------------
+Quita de mi codig todo el html, css y js de la pregunta "¿La dependencia cuenta con un sistema de generación de energía limpia?", 
+"¿A qué servicio(s) se encuentra conectado el sistema de generación?", "Nombre del servicio", "Número de servicio", "Número de servicios contratados en el inmueble", 
+"Captura el RPU 1", "Tipo de tarifa", "Recibos eléctricos (Los 12 recibos de un año):"
+------------------------
+---------------------
+-----------------------
+<<<<<<<<<<<<<<<<<<<<<<<<
+page1
+tarjetas gris/reverso dorado
+page2
+link para sacar long-lat """""   //animacion
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+Quiero crear un flujo dinámico donde:
+Los usuarios llenen los datos de servicios en page2_2.html
+Luego se muestren las líneas base correspondientes según las tarifas que seleccionaron y segun si cuentan o no con un sistema fotovoltaico
+Los datos del servicio (NOMBRE DEL SERVICIO, NÚMERO DE SERVICIO, RPU) se pre-llenen en cada línea base
+
+Quieres que después de llenar los datos en page2_2.html, el usuario sea redirigido directamente 
+a los archivos específicos según la tarifa y si tiene sistema fotovoltaico.
+<<<<<<<<<<<<<<<<<<<<<<<<<<
+quiero que cuando termine de mostrarme las paginas de mi linea base que el usuario pidio, lo redirija a page4.html
+/////////////////////////////////////////26//09/2025
+Información del servicio actual: Muestra qué servicio se está configurando
+
+Contador de progreso: "Servicio 1 de 3", "Servicio 2 de 3", etc.
+
+Navegación inteligente: El botón cambia según si hay más servicios
+
+Guardado individual: Cada servicio guarda sus datos por separado
+
+Flujo continuo: Al terminar un servicio, pasa automáticamente al siguiente
+---------------------------------------
+Paso 3: Modificar las páginas de líneas base
+En cada archivo de línea base (pdbt_si.html, gdmth_no.html, etc.), agregar al inicio:
+
+javascript
+// Al inicio de cada línea base, recuperar el servicio actual
+document.addEventListener("DOMContentLoaded", () => {
+    const todosServicios = JSON.parse(sessionStorage.getItem("todos_los_servicios") || "[]");
+    const servicioActualIndex = parseInt(sessionStorage.getItem("servicio_actual_index") || "0");
+    const servicioActual = todosServicios[servicioActualIndex];
+    
+    if (servicioActual) {
+        // Mostrar información del servicio actual en la página
+        document.getElementById("info-servicio-actual").innerHTML = `
+            Configurando línea base para: <strong>${servicioActual.nombre}</strong>
+            (${servicioActual.tarifa}, ${servicioActual.generacionLimpia === 'si' ? 'Con' : 'Sin'} generación limpia)
+        `;
+    }
+});
+📋 Flujo resultante:
+page2_2.html → Usuario ingresa servicios → seleccion-servicios.html
+
+seleccion-servicios.html → Usuario selecciona servicio → pdbt_si.html (o la que corresponda)
+
+Al terminar una línea base → Volver a seleccion-servicios.html para elegir el siguiente servicio
+
+................................
+Cambios principales en 01_si.html:
+Mismo sistema de gestión de múltiples servicios que en 01_no.html
+
+Información del servicio actual mostrada claramente
+
+Contador de progreso ("Servicio X de Y")
+
+Navegación inteligente entre servicios
+
+Guardado individual de datos para cada servicio
+
+Botón "Cambiar servicio" para volver a la selección
+
+📋 Flujo completo ahora:
+page2_2.html → Ingresa servicios → seleccion-servicios.html
+
+seleccion-servicios.html → Selecciona servicio → 01_si.html (o la línea base correspondiente)
+
+01_si.html → Configura datos → Siguiente servicio (automáticamente) o Finalizar

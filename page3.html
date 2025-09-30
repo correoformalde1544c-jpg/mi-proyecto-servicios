@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Fotovoltaico – AEEH</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Contenedor del formulario */
+      .mini-form-wrapper {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: var(--radius);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        font-family: "Montserrat", sans-serif;
+        position: relative;
+        overflow: visible; /* evita cortar desplegables */
+        z-index: 0;
+      }
+
+      /* Grid limpio y consistente */
+      .mini-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 20px;
+        align-items: start;
+      }
+      .mini-form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      @media (max-width: 720px) {
+        .mini-form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+      }
+      .field label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--text-dark);
+      }
+      .field input,
+      .field select {
+        padding: 10px;
+        border: 1px solid var(--gray);
+        border-radius: 6px;
+        background: #fff;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 14px;
+      }
+      .ghost {
+        background: #fff;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        padding: 10px 14px;
+      }
+      button[type="submit"] {
+        background: var(--gold);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header-aeeh">
+      <div class="header-inner">
+        <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+        <h1 class="titulo-header">
+          PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA
+        </h1>
+
+        <!-- Botón hamburguesa con tooltip -->
+        <div class="tooltip-wrapper">
+          <button
+            id="hamburgerBtn"
+            class="hamburger-btn"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="headerMenu"
+          >
+            <span class="bar"></span><span class="bar"></span
+            ><span class="bar"></span>
+          </button>
+          <span class="tooltip-text">Normateca</span>
+        </div>
+
+        <nav id="headerMenu" class="header-menu" aria-hidden="true">
+          <a href="#" class="menu-item">Actas Constitutivas</a>
+          <a href="#" class="menu-item">Disposiciones</a>
+          <a href="#" class="menu-item">Lineamientos</a>
+          <a href="#" class="menu-item">Organigrama</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="mini-form-wrapper">
+      <h2 style="margin-bottom: 14px">Datos del Sistema Fotovoltaico</h2>
+
+      <form id="form-page3-1-2" class="mini-form-grid">
+        <!-- Fila 1 -->
+        <div class="field">
+          <label for="anioInstalacion">¿En qué año se instaló?</label>
+          <input
+            id="anioInstalacion"
+            name="anioInstalacion"
+            type="number"
+            min="1900"
+            max="2100"
+            placeholder="Ej. 2021"
+          />
+        </div>
+        <!-- Fila 4 -->
+        <div class="field">
+          <label for="tipoSistema">El sistema es:</label>
+          <select id="tipoSistema" name="tipoSistema">
+            <option value="" disabled selected>Selecciona…</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="interconectado">Interconectado</option>
+            <option value="aislado">Aislado</option>
+          </select>
+        </div>
+
+        <!-- Pregunta tecnología -->
+        <div class="field">
+          <label for="tecnologia">¿Cuál es la tecnología utilizada?</label>
+          <select id="tecnologia" name="tecnologia">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="fotovoltaico">Fotovoltaico</option>
+            <option value="eolico">Eólico</option>
+            <option value="turbinas">Turbinas</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+
+        <!-- Pregunta visible solo si elige "Otros" -->
+        <div class="field" id="otroTecnologiaField" style="display: none">
+          <label for="otroTecnologia">Especifique la tecnología</label>
+          <input
+            type="text"
+            id="otroTecnologia"
+            name="otroTecnologia"
+            placeholder="Ej. Biomasa, Geotérmica"
+          />
+        </div>
+
+        <div class="field">
+          <label for="modeloOperacion">¿Cuál es el modelo de operación?</label>
+          <select id="modeloOperacion" name="modeloOperacion">
+            <option value="" disabled selected>Seleccione una opción</option>
+            <option value="hibrido">Híbrido</option>
+            <option value="interconectado">Interconectado</option>
+            <option value="aislado">Aislado</option>
+            <option value="autoabasto">Autoabasto</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="field" id="otroModeloField" style="display: none">
+          <label for="otroModelo">Especifique el modelo de operación</label>
+          <input
+            id="otroModelo"
+            name="otroModelo"
+            type="text"
+            placeholder="Describe el modelo"
+          />
+        </div>
+        <!-- Fila 2 -->
+        <div class="field">
+          <label for="capacidad">¿Cuál es la capacidad instalada? (kWp)</label>
+          <input
+            id="capacidad"
+            name="capacidad"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="Ej. 50"
+          />
+        </div>
+
+        <div class="field">
+          <label for="mantenimiento">¿Se ha dado mantenimiento?</label>
+          <select id="mantenimiento" name="mantenimiento">
+            <option value="" disabled selected>Selecciona…</option>
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+
+        <!-- Fila 5 -->
+        <div id="mantenimientoExtra" class="field full" style="display: none">
+          <label for="periodicidad">¿Con qué periodicidad?</label>
+          <input
+            id="periodicidad"
+            name="periodicidad"
+            type="text"
+            placeholder="Ej. Cada 6 meses"
+          />
+
+          <label for="fechaUltimo" style="margin-top: 10px"
+            >Fecha del último mantenimiento</label
+          >
+          <input id="fechaUltimo" name="fechaUltimo" type="date" />
+        </div>
+
+        <div class="actions full">
+          <button type="button" class="ghost" onclick="history.back()">
+            Volver
+          </button>
+          <button type="submit">Guardar y continuar</button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Toggles de mantenimiento ---
+        const selMant = document.getElementById("mantenimiento");
+        const mantExtra = document.getElementById("mantenimientoExtra");
+        const toggleMant = () =>
+          (mantExtra.style.display = selMant.value === "si" ? "block" : "none");
+        selMant.addEventListener("change", toggleMant);
+        toggleMant();
+
+        // --- Toggle "Otros" para tecnología ---
+        const selTec = document.getElementById("tecnologia");
+        const otroTecField = document.getElementById("otroTecnologiaField");
+        const inputOtroTec = document.getElementById("otroTecnologia");
+        const toggleTec = () => {
+          const show = selTec.value === "otros";
+          otroTecField.style.display = show ? "block" : "none";
+          if (!show) inputOtroTec.value = "";
+        };
+        selTec.addEventListener("change", toggleTec);
+        toggleTec();
+
+        // --- Toggle "Otro" para modelo de operación ---
+        const selModelo = document.getElementById("modeloOperacion");
+        const otroModeloField = document.getElementById("otroModeloField");
+        const inputOtroModelo = document.getElementById("otroModelo");
+        const toggleModelo = () => {
+          const show = selModelo.value === "otro";
+          otroModeloField.style.display = show ? "block" : "none";
+          if (!show) inputOtroModelo.value = "";
+        };
+        selModelo.addEventListener("change", toggleModelo);
+        toggleModelo();
+
+        // --- Guardado ---
+        const form = document.getElementById("form-page3-1-2");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          // Validaciones mínimas para "Otros"
+          if (selTec.value === "otros" && !inputOtroTec.value.trim()) {
+            alert("Por favor especifica la tecnología utilizada.");
+            inputOtroTec.focus();
+            return;
+          }
+          if (selModelo.value === "otro" && !inputOtroModelo.value.trim()) {
+            alert("Por favor especifica el modelo de operación.");
+            inputOtroModelo.focus();
+            return;
+          }
+
+          const data = {
+            anioInstalacion:
+              document.getElementById("anioInstalacion").value || "",
+            tecnologia: selTec.value || "",
+            tecnologiaOtro: inputOtroTec.value.trim() || "",
+            capacidad: document.getElementById("capacidad").value || "",
+            modeloOperacion: selModelo.value || "",
+            modeloOperacionOtro: inputOtroModelo.value.trim() || "",
+            tipoSistema: document.getElementById("tipoSistema").value || "",
+            mantenimiento: selMant.value || "",
+            periodicidad: document.getElementById("periodicidad").value || "",
+            fechaUltimo: document.getElementById("fechaUltimo").value || "",
+          };
+
+          try {
+            sessionStorage.setItem("page3_1_2", JSON.stringify(data));
+          } catch (err) {
+            console.error("No se pudo guardar en sessionStorage:", err);
+          }
+
+          window.location.href = "page3_2.html";
+        });
+      });
+    </script>
+  </body>
+</html>

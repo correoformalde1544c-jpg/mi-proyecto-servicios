@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – AEEH</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- HEADER (mismo diseño del proyecto) -->
+  <header class="header-aeeh">
+    <div class="header-inner">
+      <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+      <h1 class="titulo-header">
+        PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA
+      </h1>
+
+
+  </header>
+
+  <!-- CONTENIDO -->
+  <div class="page-wrapper">
+    <main class="main-content">
+      <h2 class="title-with-help">
+        Ingreso
+
+      </h2>
+
+      <div class="login-card">
+        <form class="login-form" id="loginForm" autocomplete="on">
+          <input type="text" name="username" id="username" placeholder="Usuario" required autocomplete="username" />
+          <input type="password" name="password" id="password" placeholder="Contraseña" required
+            autocomplete="current-password" />
+
+          <!-- ÚNICO BOTÓN -->
+          <div style="display:flex; justify-content:center;">
+            <button type="submit" id="goBtn">Continuar</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+<script src="footer.js"></script> <!--  Footer dinámico -->
+</body>
+
+
+
+</html>

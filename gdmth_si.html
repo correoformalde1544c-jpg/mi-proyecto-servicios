@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Línea Base – GDMTH (con generación) | AEEH</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        .container-base {
+            max-width: 1100px;
+            margin: 24px auto 48px;
+            padding: 16px;
+            background: rgba(255, 255, 255, .95);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08)
+        }
+
+        .header-card {
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .header-card .hd {
+            background: #f7f7f7;
+            font-weight: 800;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .header-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem
+        }
+
+        .header-card th,
+        .header-card td {
+            border: 1px solid #e7e7e7;
+            padding: 8px 10px;
+            text-align: left
+        }
+
+        .grid-base {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px
+        }
+
+        @media(max-width:980px) {
+            .grid-base {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tbl-wrap {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table.lb {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .8rem;
+        }
+
+        .lb th,
+        .lb td {
+            border: 1px solid #e7e7e7;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .lb th {
+            background: #f7f7f7;
+            font-weight: 700;
+            white-space: normal;
+            line-height: 1.2;
+            height: 50px;
+            vertical-align: middle;
+        }
+
+        .lb td {
+            text-align: right;
+        }
+
+        .lb tbody td:first-child,
+        .lb thead th:first-child,
+        .lb tfoot td:first-child {
+            text-align: left;
+        }
+
+        .lb tfoot td {
+            font-weight: 800;
+            background: #faf8f2
+        }
+
+        .lb input[type=number] {
+            width: 100%;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            padding: 4px 6px;
+            font: inherit;
+            text-align: right;
+            font-size: 0.8rem;
+        }
+
+        .panel-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        @media(max-width:768px) {
+            .panel-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 16px
+        }
+
+        .card h3 {
+            margin: 0 0 8px 0;
+            text-align: center;
+            font-weight: 800
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 360px
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px
+        }
+
+        .ghost {
+            background: #fff;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .titulo-base {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.6rem;
+            font-weight: 800
+        }
+
+        .multi-line {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 50px;
+        }
+
+        .multi-line span {
+            display: block;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-aeeh">
+        <div class="header-inner">
+            <img src="img/AEEH.png" alt="Logo AEEH" class="logo-aeeh" />
+            <h1 class="titulo-header">PLATAFORMA ESTATAL DE EFICIENCIA ENERGÉTICA</h1>
+
+            <div class="tooltip-wrapper">
+                <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="headerMenu">
+                    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </button>
+            </div>
+            <nav id="headerMenu" class="header-menu" aria-hidden="true">
+                <a href="#" class="menu-item">Actas Constitutivas</a>
+                <a href="#" class="menu-item">Disposiciones</a>
+                <a href="#" class="menu-item">Lineamientos</a>
+                <a href="#" class="menu-item">Organigrama</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-base">
+        <h2 class="titulo-base">
+            <!--tabla con SISTEMA DE GENERACION DE ENERGIA -->
+            Línea base – Tarifa GDMTH
+        </h2>
+
+        <section class="header-card" aria-label="Datos del servicio">
+            <div class="hd">TARIFA <strong style="color:#c42c2c">GDMTH</strong> </div>
+            <table>
+                <tbody>
+                    <tr>
+                        <th style="width:20%">Servicio</th>
+                        <td style="width:30%"></td>
+                        <th style="width:20%">No. servicio</th>
+                        <td style="width:30%"></td>
+                    </tr>
+                    <tr>
+                        <th>Tarifa contratada</th>
+                        <td>GDMTH</td>
+                        <th>RPU</th>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="grid-base">
+            <div class="tbl-wrap">
+                <table class="lb" id="tablaGDMTH">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="width:12%">
+                                <div class="multi-line"><span>PERIODO DE</span><span>FACTURACIÓN</span></div>
+                            </th>
+                            <th rowspan="2" style="width:8%">
+                                <div class="multi-line"><span>DEMANDA</span></div>
+                            </th>
+                            <th colspan="3" style="width:18%">
+                                <div class="multi-line"><span>CONSUMO</span><span>(kWh)</span></div>
+                            </th>
+                            <th rowspan="2" style="width:10%">
+                                <div class="multi-line"><span>CONSUMO</span><span>TOTAL</span></div>
+                            </th>
+                            <th rowspan="2" style="width:10%">
+                                <div class="multi-line"><span>GENERACIÓN</span><span>(kWh)</span></div>
+                            </th>
+                            <th rowspan="2" style="width:10%">
+                                <div class="multi-line"><span>FACTOR DE</span><span>POTENCIA</span></div>
+                            </th>
+                            <th rowspan="2" style="width:10%">
+                                <div class="multi-line"><span>FACTURACIÓN</span></div>
+                            </th>
+                            <th rowspan="2" style="width:12%">
+                                <div class="multi-line"><span>ADEUDO</span><span>ANTERIOR</span></div>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th style="width:8%">
+                                <div class="multi-line"><span>BASE</span></div>
+                            </th>
+                            <th style="width:8%">
+                                <div class="multi-line"><span>INTER-</span><span>MEDIO</span></div>
+                            </th>
+                            <th style="width:8%">
+                                <div class="multi-line"><span>PUNTA</span></div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Promedio</td>
+                            <td id="promDemanda">0</td>
+                            <td id="promBase">0</td>
+                            <td id="promIntermedio">0</td>
+                            <td id="promPunta">0</td>
+                            <td id="promConsumoTotal">0</td>
+                            <td id="promGeneracion">0</td>
+                            <td id="promFactorPotencia">0</td>
+                            <td id="promFacturacion">$0.00</td>
+                            <td id="promAdeudo">$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Suma</td>
+                            <td id="sumDemanda">0</td>
+                            <td id="sumBase">0</td>
+                            <td id="sumIntermedio">0</td>
+                            <td id="sumPunta">0</td>
+                            <td id="sumConsumoTotal">0</td>
+                            <td id="sumGeneracion">0</td>
+                            <td id="sumFactorPotencia">0</td>
+                            <td id="sumFacturacion">$0.00</td>
+                            <td id="sumAdeudo">$0.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <section class="panel-charts">
+                <div class="card">
+                    <h3>Consumo (B, I, P)</h3>
+                    <div class="chart-box"><canvas id="barConsumo"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3>Consumo/Generación/Facturación</h3>
+                    <div class="chart-box"><canvas id="lineMix"></canvas></div>
+                </div>
+                <div class="card">
+                    <h3>Demanda</h3>
+                    <div class="chart-box"><canvas id="lineDemanda"></canvas></div>
+                </div>
+            </section>
+        </div>
+
+        <div class="actions">
+            <button class="ghost" onclick="location.href='gdmth_no.html'">Volver</button>
+            <button onclick="location.href='gdmto_no.html'">Continuar</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Datos que inician en cero para GDMTH con generación
+        const datos = [
+            {
+                mes: "Enero",
+                demanda: null,
+                base: null, intermedio: null, punta: null, consumoTotal: null,
+                generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null
+            },
+            { mes: "Febrero", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Marzo", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Abril", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Mayo", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Junio", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Julio", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Agosto", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Septiembre", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Octubre", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Noviembre", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+            { mes: "Diciembre", demanda: null, base: null, intermedio: null, punta: null, consumoTotal: null, generacion: null, factorPotencia: null, facturacion: null, adeudoAnterior: null },
+        ];
+
+        const tbody = document.querySelector("#tablaGDMTH tbody");
+
+        function filaHTML(item, idx) {
+            return `
+                <tr>
+                    <td>${item.mes}</td>
+                    <td><input type="number" step="0.01" min="0" value="${item.demanda ?? ''}" data-idx="${idx}" data-field="demanda"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.base ?? ''}" data-idx="${idx}" data-field="base"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.intermedio ?? ''}" data-idx="${idx}" data-field="intermedio"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.punta ?? ''}" data-idx="${idx}" data-field="punta"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.consumoTotal ?? ''}" data-idx="${idx}" data-field="consumoTotal"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.generacion ?? ''}" data-idx="${idx}" data-field="generacion"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.factorPotencia ?? ''}" data-idx="${idx}" data-field="factorPotencia"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.facturacion ?? ''}" data-idx="${idx}" data-field="facturacion"/></td>
+                    <td><input type="number" step="0.01" min="0" value="${item.adeudoAnterior ?? ''}" data-idx="${idx}" data-field="adeudoAnterior"/></td>
+                </tr>`;
+        }
+
+        function renderTable() {
+            tbody.innerHTML = datos.map(filaHTML).join("");
+            bindInputs();
+            recalcAndUpdate();
+        }
+
+        function bindInputs() {
+            tbody.querySelectorAll("input").forEach(inp => {
+                inp.addEventListener("input", (e) => {
+                    const idx = +e.target.dataset.idx;
+                    const field = e.target.dataset.field;
+                    let v = parseFloat(e.target.value);
+                    if (Number.isNaN(v) || v < 0) v = 0;
+                    datos[idx][field] = v;
+
+                    // Calcular consumo total automáticamente si se modifica base, intermedio o punta
+                    if (['base', 'intermedio', 'punta'].includes(field)) {
+                        const base = datos[idx].base || 0;
+                        const intermedio = datos[idx].intermedio || 0;
+                        const punta = datos[idx].punta || 0;
+                        datos[idx].consumoTotal = base + intermedio + punta;
+
+                        const consumoTotalInput = tbody.querySelector(`tr:nth-child(${idx + 1}) input[data-field="consumoTotal"]`);
+                        if (consumoTotalInput) consumoTotalInput.value = datos[idx].consumoTotal;
+                    }
+
+                    recalcAndUpdate();
+                });
+            });
+        }
+
+        const money = (n) => n.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+
+        function recalcAndUpdate() {
+            const n = datos.length || 1;
+            const campos = ['demanda', 'base', 'intermedio', 'punta', 'consumoTotal', 'generacion', 'factorPotencia', 'facturacion', 'adeudoAnterior'];
+
+            campos.forEach(field => {
+                const suma = datos.reduce((a, b) => a + (b[field] || 0), 0);
+                const promedio = suma / n;
+
+                document.getElementById(`sum${field.charAt(0).toUpperCase() + field.slice(1)}`).textContent =
+                    field.includes('facturacion') || field.includes('adeudo') ? money(suma) : suma.toFixed(2);
+                document.getElementById(`prom${field.charAt(0).toUpperCase() + field.slice(1)}`).textContent =
+                    field.includes('facturacion') || field.includes('adeudo') ? money(promedio) : promedio.toFixed(2);
+            });
+
+            updateCharts();
+        }
+
+        // Charts - Solo las 3 gráficas solicitadas
+        const ctxBar = document.getElementById("barConsumo").getContext("2d");
+        const ctxLine1 = document.getElementById("lineMix").getContext("2d");
+        const ctxLine2 = document.getElementById("lineDemanda").getContext("2d");
+
+        const barChart = new Chart(ctxBar, {
+            type: "bar",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [
+                    {
+                        label: "BASE",
+                        data: datos.map(d => d.base),
+                        backgroundColor: "rgba(75, 192, 192, 0.6)",
+                        borderColor: "rgba(75, 192, 192, 1)",
+                        borderWidth: 1,
+                    },
+                    {
+                        label: "INTERMEDIO",
+                        data: datos.map(d => d.intermedio),
+                        backgroundColor: "rgba(255, 159, 64, 0.6)",
+                        borderColor: "rgba(255, 159, 64, 1)",
+                        borderWidth: 1,
+                    },
+                    {
+                        label: "PUNTA",
+                        data: datos.map(d => d.punta),
+                        backgroundColor: "rgba(255, 99, 132, 0.6)",
+                        borderColor: "rgba(255, 99, 132, 1)",
+                        borderWidth: 1,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'kWh' } } }
+            }
+        });
+
+        const lineChart1 = new Chart(ctxLine1, {
+            type: "line",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [
+                    {
+                        label: "CONSUMO TOTAL",
+                        data: datos.map(d => d.consumoTotal),
+                        borderColor: "#c07cff",
+                        backgroundColor: "transparent",
+                        borderWidth: 3,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: "GENERACIÓN",
+                        data: datos.map(d => d.generacion),
+                        borderColor: "#2a2a2a",
+                        backgroundColor: "transparent",
+                        borderWidth: 3,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: "FACTURACIÓN",
+                        data: datos.map(d => d.facturacion),
+                        borderColor: "#ff6384",
+                        backgroundColor: "transparent",
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'kWh' } },
+                    y1: {
+                        beginAtZero: true,
+                        position: 'right',
+                        title: { display: true, text: '$' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        const lineChart2 = new Chart(ctxLine2, {
+            type: "line",
+            data: {
+                labels: datos.map(d => d.mes),
+                datasets: [{
+                    label: "DEMANDA",
+                    data: datos.map(d => d.demanda),
+                    borderColor: "#ff9f40",
+                    backgroundColor: "transparent",
+                    borderWidth: 3,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: "bottom" } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'kW' } } }
+            }
+        });
+
+        function updateCharts() {
+            barChart.data.datasets[0].data = datos.map(d => d.base || 0);
+            barChart.data.datasets[1].data = datos.map(d => d.intermedio || 0);
+            barChart.data.datasets[2].data = datos.map(d => d.punta || 0);
+            barChart.update();
+
+            lineChart1.data.datasets[0].data = datos.map(d => d.consumoTotal || 0);
+            lineChart1.data.datasets[1].data = datos.map(d => d.generacion || 0);
+            lineChart1.data.datasets[2].data = datos.map(d => d.facturacion || 0);
+            lineChart1.update();
+
+            lineChart2.data.datasets[0].data = datos.map(d => d.demanda || 0);
+            lineChart2.update();
+        }
+
+        renderTable();
+
+        // Hamburguesa básica
+        (function () {
+            const btn = document.getElementById("hamburgerBtn");
+            const menu = document.getElementById("headerMenu");
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    const open = menu.classList.toggle("open");
+                    btn.setAttribute("aria-expanded", open ? "true" : "false");
+                    menu.setAttribute("aria-hidden", open ? "false" : "true");
+                });
+            }
+        })();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

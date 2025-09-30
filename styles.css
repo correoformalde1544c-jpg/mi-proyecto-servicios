@@ -1,0 +1,520 @@
+
+:root {
+  --gold: #ddc9a3;
+  --gold-dark: #ddc9a3;
+  --gray: #cccccc;
+  --white: #ffffff;
+  --text-dark: #333333;
+  --bg-body: #e8f4f1; /* color de apoyo mientras carga */
+  --radius: 12px;
+  --header-height: 80px; /* ajusta al alto real de tu header */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* html y body ocupan 100% para el fondo y el centrado vertical */
+html,
+body {
+  height: 100%;
+}
+
+/* CUERPO Y FONDO */
+body {
+  font-family: "Montserrat";
+  color: var(--text-dark);
+  background-color: var(--bg-body);
+  background-image: url("img/fondo.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  background-attachment: fixed; /* 👈 mantiene el fondo quieto */
+  /* transición eliminada para evitar parpadeo */
+}
+
+/* HEADER AEEH */
+.header-aeeh {
+  height: var(--header-height);
+  background: var(--gold);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+background-color: white;/* 👈 Agregar esta línea */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo a la izq, título a la der */
+}
+.logo-aeeh {
+  height: 100%; /* ahora ocupa toda la altura del header */
+  width: auto; /* mantiene proporción */
+}
+/*
+.header-text {
+  margin-left: 16px;
+}
+.header-text .title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--white);
+}
+.header-text .subtitle {
+  font-size: 1rem;
+  color: var(--white);
+  margin-top: 4px;
+}
+  */
+
+/* CONTENEDOR CENTRAL */
+.page-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - var(--header-height));
+  padding: 20px;
+}
+
+/* TARJETA DE LOGIN / SUBIDA */
+.main-content,
+.upload-content {
+  max-width: 600px;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* TÍTULO */
+.main-content h2,
+.upload-content h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+  font-weight: bold;
+}
+
+/* INPUT DE ARCHIVOS Y LOGIN */
+.login-card,
+.upload-content form {
+  margin: 0 auto;
+}
+.upload-content input,
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--gray);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* BOTONES */
+button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--gold);
+  color: var(--white);
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+button:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(0);
+}
+
+/* OCULTA el toggle y fuerza el form siempre visible */
+.icon-btn {
+  display: none;
+}
+.login-form {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: all !important;
+}
+/*---------------------TOOLTIP----------------------------*/
+/* contenedor del título con espacio para el icono */
+.title-with-help {
+  position: relative;
+  padding-right: 42px; /* deja espacio para el icono a la derecha */
+}
+
+/* botón-icono pegado a la esquina derecha del título */
+.title-with-help .help-tip {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: url("img/notas-adhesivas.png") no-repeat center / contain;
+  border: 0;
+  cursor: help;
+  padding: 0;
+}
+
+/* tooltip (solo CSS) */
+.title-with-help .help-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  top: 120%;
+  max-width: 360px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  line-height: 1.25;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 10;
+}
+
+/* flechita del tooltip */
+.title-with-help .help-tip::before {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: calc(120% - 6px);
+  border: 6px solid transparent;
+  border-bottom-color: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 11;
+}
+
+/* mostrar tooltip al pasar el mouse o enfocar con teclado */
+.title-with-help .help-tip:hover::after,
+.title-with-help .help-tip:hover::before,
+.title-with-help .help-tip:focus-visible::after,
+.title-with-help .help-tip:focus-visible::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* -------------------Botón hamburguesa----------------- */
+/* ==== HEADER LAYOUT ==== */
+.header-aeeh {
+  height: var(--header-height, 72px);
+  background: white; /* 👈 Cambiar de var(--gold) a white */
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-aeeh {
+  height: 60%;
+  width: auto;
+}
+.titulo-header {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(0.85rem, 3vw, 1rem);
+  font-weight: 800;
+  color: #691b31;
+  margin-left: auto; /* empuja el título hacia la derecha */
+  text-align: center; /* si el título ocupa varias líneas */
+}
+
+/* ==== HAMBURGUER BUTTON ==== */
+.hamburger-btn {
+  margin-left: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+.hamburger-btn:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+.hamburger-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.hamburger-btn .bar {
+  position: absolute;
+  width: 22px;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease, top 0.22s ease;
+}
+.hamburger-btn .bar:nth-child(1) {
+  top: 14px;
+}
+.hamburger-btn .bar:nth-child(2) {
+  top: 20px;
+}
+.hamburger-btn .bar:nth-child(3) {
+  top: 26px;
+}
+
+/* animación a “X” cuando está abierto */
+.hamburger-btn.is-open .bar:nth-child(1) {
+  top: 20px;
+  transform: rotate(45deg);
+}
+.hamburger-btn.is-open .bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-btn.is-open .bar:nth-child(3) {
+  top: 20px;
+  transform: rotate(-45deg);
+}
+
+/* ==== DROPDOWN MENU ==== */
+.header-menu {
+  position: absolute;
+  right: 20px;
+  top: calc(var(--header-height, 72px) + 8px);
+  min-width: 240px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 10px;
+  display: none; /* inicialmente oculto */
+  z-index: 1000;
+}
+.header-menu.is-open {
+  display: block;
+  animation: fadeInUp 0.18s ease-out;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header-menu .menu-item {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.95rem;
+  color: #333;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.header-menu .menu-item:hover {
+  background: #f2f2f2;
+}
+
+/* --- Estilos del Footer --- *//* --- Estilos del Footer --- */
+
+.sedeco-footer {
+  /* Color de fondo guinda/vino: #701f2f */
+  background-color: #701f2f;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  /* Tipografía sans-serif estándar */
+  padding-top: 20px;
+  /* Relleno superior para separar del contenido anterior (mapa) */
+  width: 100%;
+}
+
+/* Contenido Principal (Usando Grid para las columnas) */
+.footer-content {
+  display: grid;
+  /* Define 3 columnas: Logo, Números de Emergencia, Contacto */
+  grid-template-columns: 1.5fr 1fr 2fr;
+  max-width: 1200px;
+  /* Limita el ancho del contenido para centrarlo */
+  margin: 0 auto;
+  padding: 20px 20px 40px 20px;
+  /* Relleno interior */
+  gap: 20px;
+  /* Espacio entre columnas */
+}
+
+/* Columna de Logo */
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-img {
+  height: 80px;
+  /* Aumentado de 50px a 80px (60% más grande) */
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  font-size: 0.8em;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+/* Columna de Emergencia y Denuncia */
+.footer-emergency-contact {
+  display: flex;
+  justify-content: space-around;
+  /* Distribuye 911 y 089 */
+  align-items: flex-start;
+  padding-top: 15px;
+  /* Pequeño ajuste vertical */
+}
+
+.emergency-number {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.emergency-number .number {
+  font-size: 1em;
+  /* Números grandes y prominentes */
+  font-weight: 200;
+  margin-bottom: 5px;
+}
+
+.emergency-number .label {
+  font-size: 0.9em;
+}
+
+/* Columna de Contacto - ALINEADA A LA DERECHA */
+.footer-contact-info {
+  text-align: right;
+  /* Texto alineado a la derecha */
+  margin-left: auto;
+  /* Empuja esta sección hacia la derecha */
+}
+
+.footer-contact-info p {
+  margin: 0 0 5px 0;
+  line-height: 1.5;
+  font-size: 0.9em;
+}
+
+.footer-contact-info .privacy-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: block;
+  padding-top: 15px;
+  /* Pequeño ajuste vertical */
+}
+
+.footer-contact-info .contact-header {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.footer-contact-info .contact-details {
+  font-size: 0.85em;
+}
+
+/* Barra de Copyright inferior */
+.footer-copyright {
+  /* Mismo color de fondo */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  font-size: 0.8em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  /* Separador sutil */
+}
+
+.footer-copyright p {
+  margin: 0;
+}
+
+/* --- Estilos Responsivos (Para tabletas y móviles) --- */
+@media (max-width: 900px) {
+  .footer-content {
+    /* En pantallas pequeñas, pasa a una columna */
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-logo {
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .logo-text {
+    text-align: center;
+  }
+
+  .footer-emergency-contact {
+    justify-content: space-around;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+  }
+
+  .footer-contact-info {
+    text-align: center;
+    margin-left: 0;
+    /* Reset para móviles */
+  }
+
+  .footer-contact-info .privacy-link {
+    margin-bottom: 10px;
+  }
+}
+/* Tooltip del botón hamburguesa (global) */
+.tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tooltip-text {
+  position: absolute;
+  left: -8px;
+  /* o right: calc(100% + 10px); según dónde lo quieras */
+  top: -44px;
+  /* o top: 50%; transform: translateY(-50%); */
+  transform: translateY(-100%);
+  background: #222;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease;
+  z-index: 20;
+}
+
+.tooltip-wrapper:hover .tooltip-text,
+.tooltip-wrapper:focus-within .tooltip-text {
+  opacity: 1;
+  visibility: visible;
+}

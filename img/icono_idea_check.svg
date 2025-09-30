@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Idea correcta">
+  <defs>
+    <linearGradient id="g-base" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#5F7F96"/>
+      <stop offset="1" stop-color="#2F4858"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Destellos -->
+  <g fill="none" stroke="#000" stroke-width="6" stroke-linecap="round">
+    <line x1="64" y1="10" x2="64" y2="22"/>
+    <line x1="22" y1="64" x2="10" y2="64"/>
+    <line x1="118" y1="64" x2="106" y2="64"/>
+    <line x1="28" y1="28" x2="19" y2="19"/>
+    <line x1="100" y1="28" x2="109" y2="19"/>
+  </g>
+
+  <!-- Bombilla -->
+  <g stroke="#000" stroke-width="6" stroke-linejoin="round">
+    <!-- vidrio -->
+    <path d="M96 56c0 13-9 21-15 26-3 3-5 6-5 10H52c0-4-2-7-5-10-6-5-15-13-15-26 0-17 14-30 32-30s32 13 32 30z"
+          fill="#FFD54F"/>
+    <!-- brillo lateral -->
+    <path d="M83 28c5 6 8 13 8 21 0 13-9 21-15 26-3 3-5 6-5 10H66c0-4 2-7 5-10 6-5 15-13 15-26 0-8-2-15-6-21z"
+          fill="#FFB300" opacity=".35" stroke="none"/>
+    <!-- base -->
+    <rect x="50" y="92" width="28" height="12" rx="2" ry="2" fill="url(#g-base)"/>
+    <rect x="50" y="104" width="28" height="12" rx="2" ry="2" fill="url(#g-base)"/>
+    <line x1="50" y1="98" x2="78" y2="98" stroke="#000" stroke-width="4"/>
+    <line x1="50" y1="110" x2="78" y2="110" stroke="#000" stroke-width="4"/>
+  </g>
+
+  <!-- Check -->
+  <path d="M50 63l9 9 19-19" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- pequeña sombra inferior -->
+  <ellipse cx="64" cy="120" rx="22" ry="4" fill="#000" opacity=".08"/>
+</svg>
